@@ -1,0 +1,22 @@
+### Create 4 BatchJob and 2 BatchStep tables manually for 
+###NonMemDb:https://docs.spring.io/spring-batch/docs/current/reference/html/schema-appendix.html#metaDataBatchJobInstance;
+###https://docs.spring.io/spring-batch/reference/schema-appendix.html#metaDataSchema
+### for InMemDbs the tables are autocreated
+### https://stackoverflow.com/questions/33249942/spring-batch-framework-auto-create-batch-table
+server.port: 8081
+spring.batch.initialize-schema: always
+
+### Adding the below H2 configurations creates the 'data/peopledata.mv.db' folder and file
+### The spring-web dependency has to be added in pom.xml to launch h2 console and run schema.sql
+### `````````````````````H2 DATABASE CONFIGURATION ````````````````````````````###
+#spring.datasource.url: jdbc:h2:./data/peopledata;AUTO_SERVER=TRUE;
+spring.datasource.url: jdbc:h2:mem:peopledata
+spring.datasource.driverClassName: org.h2.Driver
+spring.datasource.username: sa
+spring.datasource.password:
+spring.jpa.database-platform: org.hibernate.dialect.H2Dialect
+spring.h2.console.enabled: true
+### Custom H2 Console URL:http://localhost:8081/h2. Actual Url: http://localhost:8081/h2-console
+spring.h2.console.path: /h2
+
+
